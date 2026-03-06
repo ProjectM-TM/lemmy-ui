@@ -148,45 +148,43 @@ export class Communities extends Component<
         );
       case "success": {
         return (
-          <table id="community_table" className="table table-sm table-hover">
-            <thead className="pointer">
-              <tr>
-                <th>{I18NextService.i18n.t("name")}</th>
-                <th className="text-right">
-                  {I18NextService.i18n.t("subscribers")}
-                </th>
-                <th className="text-right">
-                  {I18NextService.i18n.t("users")} /{" "}
-                  {I18NextService.i18n.t("month")}
-                </th>
-                <th className="text-right d-none d-lg-table-cell">
-                  {I18NextService.i18n.t("posts")}
-                </th>
-                <th className="text-right d-none d-lg-table-cell">
-                  {I18NextService.i18n.t("comments")}
-                </th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {this.state.listCommunitiesResponse.data.communities.map(cv => (
-                <tr key={cv.community.id}>
-                  <td>
-                    <CommunityLink community={cv.community} />
-                  </td>
-                  <td className="text-right">
-                    {numToSI(cv.counts.subscribers)}
-                  </td>
-                  <td className="text-right">
-                    {numToSI(cv.counts.users_active_month)}
-                  </td>
-                  <td className="text-right d-none d-lg-table-cell">
-                    {numToSI(cv.counts.posts)}
-                  </td>
-                  <td className="text-right d-none d-lg-table-cell">
-                    {numToSI(cv.counts.comments)}
-                  </td>
-                  <td className="text-right">
+          <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+            {this.state.listCommunitiesResponse.data.communities.map(cv => (
+              <div className="col" key={cv.community.id}>
+                <div className="card h-100">
+                  {cv.community.banner && (
+                    <img
+                      src={cv.community.banner}
+                      className="card-img-top"
+                      alt={cv.community.title}
+                      style={{ height: "120px", objectFit: "cover" }}
+                    />
+                  )}
+                  <div className="card-body">
+                    <div className="d-flex align-items-center mb-2">
+                      {cv.community.icon && (
+                        <img
+                          src={cv.community.icon}
+                          className="rounded-circle me-2"
+                          style={{ width: "36px", height: "36px", objectFit: "cover" }}
+                          alt=""
+                        />
+                      )}
+                      <h5 className="card-title mb-0">
+                        <CommunityLink community={cv.community} />
+                      </h5>
+                    </div>
+                    {cv.community.description && (
+                      <p className="card-text text-muted small" style={{ display: "-webkit-box", WebkitLineClamp: "3", WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                        {cv.community.description}
+                      </p>
+                    )}
+                    <div className="d-flex gap-3 text-muted small mt-auto">
+                      <span>{numToSI(cv.counts.subscribers)} {I18NextService.i18n.t("subscribers")}</span>
+                      <span>{numToSI(cv.counts.posts)} {I18NextService.i18n.t("posts")}</span>
+                    </div>
+                  </div>
+                  <div className="card-footer bg-transparent border-top-0">
                     <SubscribeButton
                       communityView={cv}
                       onFollow={linkEvent(
@@ -205,13 +203,12 @@ export class Communities extends Component<
                         },
                         this.handleFollow,
                       )}
-                      isLink
                     />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         );
       }
     }
@@ -244,7 +241,7 @@ export class Communities extends Component<
             <div className="col-auto">{this.searchForm()}</div>
           </div>
 
-          <div className="table-responsive">{this.renderListingsTable()}</div>
+          <div>{this.renderListingsTable()}</div>
           <Paginator
             page={page}
             onChange={this.handlePageChange}

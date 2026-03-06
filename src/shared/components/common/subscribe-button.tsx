@@ -54,19 +54,14 @@ export function SubscribeButton({
 
   if (!UserService.Instance.myUserInfo) {
     return (
-      <>
-        <button
-          type="button"
-          className={classNames(buttonClass, {
-            "btn-secondary": !isLink,
-          })}
-          data-bs-toggle="modal"
-          data-bs-target="#remoteFetchModal"
-        >
-          {I18NextService.i18n.t("subscribe")}
-        </button>
-        <RemoteFetchModal communityActorId={actor_id} />
-      </>
+      <a
+        href="/login"
+        className={classNames(buttonClass, {
+          "btn-secondary": !isLink,
+        })}
+      >
+        {I18NextService.i18n.t("subscribe")}
+      </a>
     );
   }
 
