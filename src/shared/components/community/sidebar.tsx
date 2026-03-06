@@ -187,19 +187,6 @@ export class Sidebar extends Component<SidebarProps, SidebarState> {
                   </form>
                 </>
               )}
-              {!myUserInfo && (
-                <div className="alert alert-info" role="alert">
-                  <T
-                    i18nKey="community_not_logged_in_alert"
-                    interpolation={{
-                      community: name,
-                      instance: hostname(actor_id),
-                    }}
-                  >
-                    #<code className="user-select-all">#</code>#
-                  </T>
-                </div>
-              )}
             </div>
           </section>
           <section id="sidebarInfo" className="card border-secondary mb-3">
@@ -235,30 +222,6 @@ export class Sidebar extends Component<SidebarProps, SidebarState> {
                 </div>
               )}
               {this.description()}
-              <div>
-                <div className="fw-semibold mb-1">
-                  <span className="align-middle">
-                    {I18NextService.i18n.t("community_visibility")}:&nbsp;
-                  </span>
-                  <span className="fs-5 fw-medium align-middle">
-                    {I18NextService.i18n.t(
-                      visibility === "Public" ? "public" : "local_only",
-                    )}
-                    <Icon
-                      icon={visibility === "Public" ? "globe" : "house"}
-                      inline
-                      classes="ms-1 text-secondary"
-                    />
-                  </span>
-                </div>
-                <p>
-                  {I18NextService.i18n.t(
-                    visibility === "Public"
-                      ? "public_blurb"
-                      : "local_only_blurb",
-                  )}
-                </p>
-              </div>
               <Badges communityId={id} counts={counts} />
               {this.mods()}
             </div>
